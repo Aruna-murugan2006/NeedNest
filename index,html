@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeedNest | Your Needs. Your Style.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="logo">Need<span>Nest.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#planner">Need Planner</a>
+      <a href="#stylist">AI Stylist</a>
+      <a href="#products">Explore</a>
+    </nav>
+    <button class="cart-button" onclick="showCart()">
+      🛍️ Cart <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">✦ SMARTER SHOPPING STARTS HERE</span>
+        <h1>Your needs.<br>Your style.<br><span>Your budget.</span></h1>
+        <p>Discover products that match your goals, personal style
+          and budget. Spend smarter, live better.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#planner">Plan my shopping ↗</a>
+          <a class="secondary-button" href="#stylist">Meet your AI stylist</a>
+        </div>
+        <div class="trust-note">♡ Personalised picks · Budget-friendly choices</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle"></div>
+        <div class="art-card">
+          <span class="art-label">YOUR STYLE, YOUR WAY</span>
+          <div class="fashion-symbol">✿</div>
+          <h3>A little more you.</h3>
+          <p>Looks you'll love. Prices you'll like.</p>
+          <span class="art-tag">Made for your budget ♡</span>
+        </div>
+        <div class="floating-card">✦ Curated for you</div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="section-heading">
+        <span class="eyebrow">SHOP WITH A PURPOSE</span>
+        <h2>What do you <span>need today?</span></h2>
+        <p>Tell us your goal and budget. Let's make a smart plan.</p>
+      </div>
+
+      <form class="planner-card" id="planner-form">
+        <label for="need">What are you shopping for?</label>
+        <input id="need" type="text" placeholder="e.g. Wedding outfit, study setup..." required>
+
+        <label for="budget">Your budget (₹)</label>
+        <input id="budget" type="number" min="1" placeholder="e.g. 2000" required>
+
+        <button class="primary-button full-button" type="submit">
+          Create my shopping plan ✨
+        </button>
+        <p id="planner-result" class="result-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section stylist-section" id="stylist">
+      <div class="stylist-copy">
+        <span class="eyebrow">YOUR PERSONAL STYLE ASSISTANT</span>
+        <h2>Meet your <span>AI stylist.</span></h2>
+        <p>Tell us your occasion, budget and style preferences.
+          Get outfit ideas and colour suggestions tailored to you.</p>
+        <ul>
+          <li>✦ Occasion-based outfit ideas</li>
+          <li>✦ Colour palette inspiration</li>
+          <li>✦ Fit suggestions based on your measurements</li>
+          <li>✦ Budget-friendly outfit planning</li>
+        </ul>
+        <button class="primary-button" onclick="openStylist()">
+          Find my style ↗
+        </button>
+      </div>
+      <div class="stylist-art">
+        <div class="style-orb">✿</div>
+        <p>FIND THE LOOK THAT FEELS LIKE YOU</p>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading">
+        <span class="eyebrow">HANDPICKED FOR YOUR NEEDS</span>
+        <h2>Little things, <span>big difference.</span></h2>
+        <p>Explore our sample collection.</p>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="bottom-banner">
+      <p>Less guessing. More finding what fits. ♡</p>
+      <h2>Smart choices start with NeedNest.</h2>
+      <a href="#planner" class="primary-button">Let's get started ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" class="logo">Need<span>Nest.</span></a>
+    <p>Your needs. Your style. Your budget.</p>
+    <small>Student project · Sample products and prices</small>
+  </footer>
+
+  <div id="stylist-modal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="close-button" onclick="closeStylist()" aria-label="Close">×</button>
+      <span class="eyebrow">NEEDNEST STYLE STUDIO</span>
+      <h2>Let's find your look.</h2>
+      <p>This demo creates style suggestions from your choices.
+        Photo analysis and a real AI model will be added later.</p>
+
+      <label for="occasion">Your occasion</label>
+      <select id="occasion">
+        <option>Wedding</option>
+        <option>College farewell</option>
+        <option>Birthday party</option>
+        <option>Interview</option>
+        <option>Casual outing</option>
+      </select>
+
+      <label for="style-budget">Outfit budget (₹)</label>
+      <input id="style-budget" type="number" min="1" placeholder="e.g. 2000">
+
+      <label for="style-pref">Preferred style</label>
+      <select id="style-pref">
+        <option>Traditional</option>
+        <option>Western</option>
+        <option>Fusion</option>
+        <option>Minimal</option>
+      </select>
+
+      <button class="primary-button full-button" onclick="recommendStyle()">
+        Suggest my look ✨
+      </button>
+      <p id="style-result" class="result-message" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
